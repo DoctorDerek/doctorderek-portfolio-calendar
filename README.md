@@ -20,14 +20,14 @@ A responsive TypeScript calendar for creating, color-coding, reviewing, and dele
 | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Application            | Next.js 16 and React 19                                                                                       |
 | State                  | Redux Toolkit 2 and React Redux 9                                                                             |
-| Interface              | Tailwind CSS 4, native HTML dialogs and date/time inputs                                                        |
+| Interface              | Tailwind CSS 4, native HTML dialogs and date/time inputs                                                      |
 | Interaction            | next-themes 0.4, Motion reminder-list choreography, native CSS transitions, and system reduced-motion support |
 | Dates                  | Day.js 1                                                                                                      |
 | Delivery               | Bounded responsive WebP optimization, one-year image caching, static asset hashes, and self-hosted Roboto     |
 | Tooling                | TypeScript 6, ESLint 9, Prettier 3, Node.js 24, and pnpm 11                                                   |
 | Quality infrastructure | Vitest 4 with 100% measured coverage, Playwright 1, GitHub Actions, Vercel previews, and Codecov              |
 
-Production builds run strict TypeScript validation. Pull requests run ESLint and Vitest coverage, publish an advisory static XState v5 state-machine diff visualization, and use successful protected Vercel preview deployments to trigger Playwright across Chromium, Firefox, and WebKit with short-lived GitHub OIDC authentication refreshed for every test. The test suite covers calendar navigation and day selection, theme and display toggles, reminder persistence and workflows, keyboard interaction, accessibility-sensitive behavior, and reduced-motion behavior.
+Production builds run strict TypeScript validation. Pull requests run ESLint and Vitest coverage and publish an advisory static XState v5 state-machine diff visualization. When a same-repository pull request is open and its current commit has a successful Vercel Preview, Playwright runs across Chromium, Firefox, and WebKit. The shared fixture skips the Vercel toolbar for automation and reuses a short-lived GitHub OIDC token on protected Previews while it covers the test timeout. The test suite covers calendar navigation and day selection, theme and display toggles, reminder persistence and workflows, keyboard interaction, accessibility-sensitive behavior, and reduced-motion behavior.
 
 ## Mobile Web Lighthouse Measurements
 
