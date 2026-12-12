@@ -3,8 +3,15 @@ import { defineConfig, devices } from "@playwright/test"
 const localPlaywrightPort = 3102
 const localPlaywrightBaseUrl = `http://127.0.0.1:${localPlaywrightPort}`
 
+const sharedPhaseSmokePattern =
+  process.env.PLAYWRIGHT_PREVIEW_DEPLOYMENT_URL &&
+  process.env.PLAYWRIGHT_DIRECT_SMOKE_GREP
+
 export default defineConfig({
   testDir: "./e2e",
+  grepInvert: sharedPhaseSmokePattern
+    ? new RegExp(sharedPhaseSmokePattern)
+    : undefined,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
